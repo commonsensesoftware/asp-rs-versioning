@@ -28,13 +28,13 @@ The supported flavors are:
   [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning)
 
 - **API Versioning with Axum**
-  <div>Adds API versioning to your [axum] applications</div>
+  <div>Adds API versioning to your <a href="https://crates.io/crates/axum">axum</a> applications</div>
 
   [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-axum)
   [![examples](https://img.shields.io/badge/example-code-2B91AF)](../../tree/main/asp-axum/examples)
 
 - **API Versioning with Utoipa**
-  <div>Adds API versioning support for OpenAPI with [utoipa]</div>
+  <div>Adds API versioning support for OpenAPI with <a href="https://crates.io/crates/utoipa">utoipa</a></div>
 
   [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-utoipa)
   [![examples](https://img.shields.io/badge/example-code-2B91AF)](../../tree/main/asp-utoipa/examples)
@@ -51,6 +51,3 @@ This project is licensed under the [MIT](LICENSE) license.
 > If you are an existing user, please makes sure you review the [release notes](../../releases) between all major and minor package releases.
 
 <div style="text-align:center;margin-top:32px;font-size:small">Logo by <a href="https://sacramento-design.com" target="_blank">Sacramento Design Works</a></div>
-
-[axum]: https://crates.io/crates/axum
-[utoipa]: https://crates.io/crates/utoipa
