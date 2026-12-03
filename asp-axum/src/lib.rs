@@ -7,8 +7,8 @@
 //! is routed, the API version is read from the request and the handler mapped to that version is dispatched. API
 //! version information is purely metadata attached to each handler at the time it is registered.
 //!
-//! Versioned APIs are added to a [Router], which wraps an `axum` [Router](axum::Router). The router knows the complete
-//! path and API version information of every endpoint, which it [describes] when it is [split].
+//! Versioned APIs are added to a [Router], which wraps an `axum` [Router](axum::Router).
+//! The router knows the complete path and API version information of every endpoint, which it [describes] when it is [split].
 //!
 //! ## Getting Started
 //!

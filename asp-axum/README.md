@@ -11,8 +11,8 @@ so that all of the versioned handlers for a path and method are registered as a 
 is routed, the API version is read from the request and the handler mapped to that version is dispatched. API
 version information is purely metadata attached to each handler at the time it is registered.
 
-Versioned APIs are added to a [Router], which wraps an [axum::Router]. The router knows the complete path and API
-version information of every endpoint, which it [describes] when it is [split].
+Versioned APIs are added to a [Router], which wraps an `axum` [Router](https://docs.rs/axum/latest/axum/routing/struct.Router.html).
+The router knows the complete path and API version information of every endpoint, which it [describes] when it is [split].
 
 ## Getting Started
 
@@ -91,7 +91,6 @@ let app: axum::Router = Router::default()
 [axum]: https://crates.io/crates/axum
 [ApiVersion]: https://docs.rs/api-versioning/latest/api_versioning/struct.ApiVersion.html
 [Router]: https://docs.rs/api-versioning-axum/latest/api_versioning_axum/struct.Router.html
-[axum::Router]: https://docs.rs/axum/latest/axum/routing/struct.Router.html
 [split]: https://docs.rs/api-versioning-axum/latest/api_versioning_axum/struct.Router.html#method.split
 [describes]: https://docs.rs/api-versioning-axum/latest/api_versioning_axum/struct.ApiDescriptions.html
 
