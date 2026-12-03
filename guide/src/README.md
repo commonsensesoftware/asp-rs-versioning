@@ -7,16 +7,16 @@ customizations that allow you to version your APIs however you like.
 
 ## Crates
 
-### [asp-versioning](https://crates.io/crates/api-versioning)
+### [api-versioning](https://crates.io/crates/api-versioning)
 
 The core abstractions provide a common set of traits and types for API versioning across all supported platforms.
 These capabilities can also be used to version your data models.
 
-### [asp-versioning-axum](https://crates.io/crates/api-versioning-axum)
+### [api-versioning-axum](https://crates.io/crates/api-versioning-axum)
 
 Everything you need to add service API versioning to your [axum] applications.
 
-### [asp-versioning-utoipa](https://crates.io/crates/api-versioning-utoipa)
+### [api-versioning-utoipa](https://crates.io/crates/api-versioning-utoipa)
 
 Every you need to document your services with OpenAPI using [utoipa].
 
