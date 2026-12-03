@@ -11,6 +11,9 @@ repository = "https://github.com/commonsensesoftware/asp-rs-versioning"
 edition = "2024"
 
 [workspace.dependencies]
+api-versioning = { path = "asp", version = "0.1.0" }
+api-versioning-axum = { path = "asp-axum", version = "0.1.0" }
+api-versioning-macros = { path = "asp-macros", version = "0.1.0" }
 anyhow = "1.0.104"
 axum = "0.8.9"
 const_format = "0.2.36"

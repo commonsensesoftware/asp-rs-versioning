@@ -17,7 +17,7 @@ serde = ["dep:serde"]
 problem-details = ["dep:serde", "serde/derive", "dep:serde_json"]
 
 [dependencies]
-api-versioning-macros = { path = "../asp-macros", optional = true }
+api-versioning-macros = { workspace = true, optional = true }
 const_format = { workspace = true, features = ["fmt"] }
 http = { workspace = true, optional = true }
 httpdate = { workspace = true, optional = true }

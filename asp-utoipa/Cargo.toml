@@ -11,9 +11,9 @@ edition.workspace = true
 
 [dependencies]
 axum.workspace = true
-api-versioning = { path = "../asp" }
-api-versioning-axum = { path = "../asp-axum" }
-api-versioning-macros = { path = "../asp-macros" }
+api-versioning.workspace = true
+api-versioning-axum.workspace = true
+api-versioning-macros.workspace = true
 http.workspace = true
 serde_json.workspace = true
 time = { workspace = true, features = ["serde"] }

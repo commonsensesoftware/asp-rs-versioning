@@ -10,7 +10,7 @@ repository.workspace = true
 edition.workspace = true
 
 [dependencies]
-api-versioning = { path = "../asp" }
+api-versioning.workspace = true
 axum.workspace = true
 const_format = { workspace = true, features = ["fmt"] }
 http.workspace = true
