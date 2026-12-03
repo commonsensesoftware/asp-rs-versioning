@@ -4,11 +4,11 @@ use smallvec::SmallVec;
 
 /// Represents a combined API version reader that aggregates multiple individual readers.
 #[derive(Debug, Default)]
-pub struct CombinedReader(Vec<Box<dyn Reader>>);
+pub struct CombinedReader(SmallVec<[Box<dyn Reader>; 2]>);
 
 impl CombinedReader {
     pub(crate) fn new(reader: impl Reader + 'static) -> Self {
-        let mut readers = Vec::with_capacity(2);
+        let mut readers = SmallVec::with_capacity(2);
         readers.push(Box::new(reader) as Box<dyn Reader>);
         Self(readers)
     }

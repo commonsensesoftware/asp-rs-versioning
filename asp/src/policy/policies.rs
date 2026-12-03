@@ -29,7 +29,7 @@ mod sealed {
     }
 }
 
-/// Represents the supported API versioning policies.
+/// Represents the defined API versioning policies.
 #[derive(Clone, Debug, Default)]
 pub struct Policies {
     deprecation: HashMap<Key, Builder<DeprecationPolicy>>,

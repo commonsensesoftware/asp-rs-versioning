@@ -1,4 +1,4 @@
-use super::{SelectedVersion, Selector, specific};
+use super::{SelectedApiVersion, Selector, specific};
 use crate::{ApiVersion, Model, RequestInfo};
 use std::future::ready;
 
@@ -28,7 +28,7 @@ impl ConstantSelector {
 }
 
 impl Selector for ConstantSelector {
-    fn select<'a>(&'a self, _request: &'a (dyn RequestInfo + Sync), _model: &'a Model) -> SelectedVersion<'a> {
+    fn select<'a>(&'a self, _request: &'a (dyn RequestInfo + Sync), _model: &'a Model) -> SelectedApiVersion<'a> {
         Box::pin(ready(Some(self.0.clone())))
     }
 

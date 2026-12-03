@@ -17,7 +17,7 @@ use thiserror::Error;
 ///
 /// The message of each error is the detail of its [problem details](api_versioning::problem::ProblemDetails).
 #[derive(Clone, Debug, Error, PartialEq, Eq)]
-pub enum ApiVersionError {
+pub enum Error {
     /// Indicates an API version was required, but not specified.
     #[error("An API version is required, but was not specified.")]
     Unspecified,
@@ -54,7 +54,7 @@ pub enum ApiVersionError {
     },
 }
 
-impl ApiVersionError {
+impl Error {
     /// Gets the [type of problem](ProblemType) that corresponds to the error.
     pub fn problem_type(&self) -> ProblemType {
         match self {
@@ -93,7 +93,7 @@ impl ApiVersionError {
     }
 }
 
-impl IntoResponse for ApiVersionError {
+impl IntoResponse for Error {
     /// Converts the error into [problem details](api_versioning::problem::ProblemDetails) with HTTP status code 400.
     ///
     /// # Remarks

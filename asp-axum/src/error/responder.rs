@@ -2,8 +2,7 @@ use super::Context;
 use axum::response::Response;
 use std::fmt::{self, Debug, Formatter};
 
-/// Defines the behavior of an object that creates the response for an
-/// [API versioning error](crate::ApiVersionError).
+/// Defines the behavior of an object that creates the response for an [API versioning error](crate::Error).
 ///
 /// # Remarks
 ///

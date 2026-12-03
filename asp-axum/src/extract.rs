@@ -1,4 +1,4 @@
-use crate::ApiVersionError;
+use crate::Error;
 use api_versioning::{ApiVersion, Metadata};
 use axum::extract::{FromRequestParts, OptionalFromRequestParts};
 use http::request::Parts;
@@ -68,14 +68,10 @@ impl Debug for RequestedApiVersion {
 }
 
 impl<S: Send + Sync> FromRequestParts<S> for RequestedApiVersion {
-    type Rejection = ApiVersionError;
+    type Rejection = Error;
 
     async fn from_request_parts(parts: &mut Parts, _state: &S) -> Result<Self, Self::Rejection> {
-        parts
-            .extensions
-            .get::<Self>()
-            .cloned()
-            .ok_or(ApiVersionError::Unspecified)
+        parts.extensions.get::<Self>().cloned().ok_or(Error::Unspecified)
     }
 }
 

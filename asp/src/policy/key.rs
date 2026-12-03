@@ -1,5 +1,6 @@
 use crate::ApiVersion;
 
+/// Represents an API versioning policy key.
 #[derive(Clone, Debug, Default, Eq, Hash, PartialEq)]
 pub struct Key {
     pub(super) name: Option<String>,
@@ -7,6 +8,12 @@ pub struct Key {
 }
 
 impl Key {
+    /// Initializes a new policy [Key].
+    ///
+    /// # Arguments
+    ///
+    /// * `name` - the API name
+    /// * `api_version` - the API version
     pub fn new(name: impl Into<String>, api_version: ApiVersion<'static>) -> Self {
         Self {
             name: Some(name.into()),

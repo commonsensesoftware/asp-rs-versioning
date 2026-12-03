@@ -105,6 +105,6 @@ mod versioning;
 pub use api::VersionedApi;
 pub use description::{ApiDescription, ApiDescriptions};
 pub use endpoints::{Described, Endpoints, Handlers, IntoEndpoint};
-pub use error::ApiVersionError;
+pub use error::Error;
 pub use extract::{EndpointMetadata, RequestedApiVersion};
 pub use router::Router;

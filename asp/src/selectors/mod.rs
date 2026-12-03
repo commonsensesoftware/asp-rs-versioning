@@ -12,7 +12,7 @@ use std::future::Future;
 use std::pin::Pin;
 
 /// Represents the asynchronous result of [selecting](Selector::select) an API version.
-pub type SelectedVersion<'a> = Pin<Box<dyn Future<Output = Option<ApiVersion<'a>>> + Send + 'a>>;
+pub type SelectedApiVersion<'a> = Pin<Box<dyn Future<Output = Option<ApiVersion<'a>>> + Send + 'a>>;
 
 /// Defines the behavior of an API version selector.
 pub trait Selector: Debug + Send + Sync {
@@ -26,7 +26,7 @@ pub trait Selector: Debug + Send + Sync {
     /// # Returns
     ///
     /// An asynchronous future that returns the selected [API version](ApiVersion), if any.
-    fn select<'a>(&'a self, request: &'a (dyn RequestInfo + Sync), model: &'a Model) -> SelectedVersion<'a>;
+    fn select<'a>(&'a self, request: &'a (dyn RequestInfo + Sync), model: &'a Model) -> SelectedApiVersion<'a>;
 
     /// Clones the current selector.
     fn clone(&self) -> Box<dyn Selector>;

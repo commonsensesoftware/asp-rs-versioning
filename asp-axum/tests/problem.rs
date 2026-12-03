@@ -3,7 +3,7 @@ use api_versioning::{
     problem::{ProblemDetails, ProblemType},
 };
 use api_versioning_axum::{
-    ApiVersionError, RequestedApiVersion, Router,
+    Error, RequestedApiVersion, Router,
     error::{Context, ProblemDetailsResponder, Responder},
 };
 use axum::{
@@ -236,7 +236,7 @@ async fn extractor_rejection_should_respond_with_problem_details() -> Result {
 #[test]
 fn problem_details_responder_should_respond_without_request() {
     // arrange
-    let error = ApiVersionError::Ambiguous(vec!["1.0".into(), "2.0".into()]);
+    let error = Error::Ambiguous(vec!["1.0".into(), "2.0".into()]);
     let context = Context::new(&error, StatusCode::BAD_REQUEST, None);
 
     // act

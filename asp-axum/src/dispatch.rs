@@ -1,7 +1,7 @@
 use crate::endpoints::{BoxFuture, BoxHandler};
 use crate::error::Context;
 use crate::versioning::ApiVersioning;
-use crate::{ApiVersionError, EndpointMetadata, RequestedApiVersion};
+use crate::{EndpointMetadata, Error, RequestedApiVersion};
 use api_versioning::{ApiVersion, Mapping, Metadata, Model, RequestInfo, visibility::Scoped};
 use axum::{
     extract::{FromRequestParts, OriginalUri, RawPathParams, Request},
@@ -129,12 +129,12 @@ async fn select<'a, S>(
     path: &str,
     endpoints: &[VersionedEndpoint<S>],
     implemented: &'a Model,
-) -> Result<(usize, Option<RequestedApiVersion>), ApiVersionError> {
+) -> Result<(usize, Option<RequestedApiVersion>), Error> {
     let options = versioning.options();
     let mut requested = SmallVec::<[(&'a str, ApiVersion<'a>); 1]>::new();
 
     for text in options.reader.read(request) {
-        let version = ApiVersion::parse(text).map_err(|_| ApiVersionError::Invalid {
+        let version = ApiVersion::parse(text).map_err(|_| Error::Invalid {
             path: path.into(),
             version: text.into(),
         })?;
@@ -148,7 +148,7 @@ async fn select<'a, S>(
         requested.sort_by(|(_, left), (_, right)| left.total_cmp(right));
 
         let versions = requested.iter().map(|(raw, _)| (*raw).to_owned()).collect();
-        return Err(ApiVersionError::Ambiguous(versions));
+        return Err(Error::Ambiguous(versions));
     }
 
     if requested.is_empty()
@@ -161,9 +161,9 @@ async fn select<'a, S>(
         Some((raw, version)) => (Some(raw), version),
         None if options.assume_default_version_when_unspecified => {
             let selected = versioning.selector().select(request, implemented).await;
-            (None, selected.ok_or(ApiVersionError::Unspecified)?)
+            (None, selected.ok_or(Error::Unspecified)?)
         }
-        None => return Err(ApiVersionError::Unspecified),
+        None => return Err(Error::Unspecified),
     };
     let mut fallback = None;
 
@@ -185,7 +185,7 @@ async fn select<'a, S>(
 
     match fallback {
         Some(index) => Ok((index, Some(RequestedApiVersion::new(raw, &version)))),
-        None => Err(ApiVersionError::Unsupported {
+        None => Err(Error::Unsupported {
             path: path.into(),
             version: raw.map_or_else(|| version.to_string(), Into::into),
         }),
@@ -236,7 +236,6 @@ impl<S: Clone + Send + Sync + 'static> Handler<(), S> for Dispatch<S> {
                 }
             };
             let mut request = Request::from_parts(parts, body);
-
             let endpoint = &self.endpoints[index];
             let current = requested.as_ref().map(|requested| requested.version().clone());
             let reported = current.as_ref().filter(|_| report).cloned();

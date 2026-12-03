@@ -1,6 +1,6 @@
 use api_versioning::{
     ApiVersion, Model, Options, RequestInfo, api_version,
-    selectors::{ConstantSelector, CurrentVersionSelector, LowestVersionSelector, SelectedVersion, Selector},
+    selectors::{ConstantSelector, CurrentVersionSelector, LowestVersionSelector, SelectedApiVersion, Selector},
 };
 use api_versioning_axum::{RequestedApiVersion, Router};
 use axum::body::Body;
@@ -21,7 +21,7 @@ async fn requested(requested: RequestedApiVersion) -> String {
 struct HeaderSelector;
 
 impl Selector for HeaderSelector {
-    fn select<'a>(&'a self, request: &'a (dyn RequestInfo + Sync), _model: &'a Model) -> SelectedVersion<'a> {
+    fn select<'a>(&'a self, request: &'a (dyn RequestInfo + Sync), _model: &'a Model) -> SelectedApiVersion<'a> {
         Box::pin(async move {
             tokio::task::yield_now().await;
 

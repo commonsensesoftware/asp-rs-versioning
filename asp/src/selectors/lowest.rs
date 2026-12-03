@@ -1,4 +1,4 @@
-use super::{SelectedVersion, Selector, specific};
+use super::{SelectedApiVersion, Selector, specific};
 use crate::{ApiVersion, Model, RequestInfo, prelude::ApiVersionStatusExt};
 use std::future::ready;
 
@@ -23,7 +23,7 @@ impl LowestVersionSelector {
 }
 
 impl Selector for LowestVersionSelector {
-    fn select<'a>(&'a self, _request: &'a (dyn RequestInfo + Sync), model: &'a Model) -> SelectedVersion<'a> {
+    fn select<'a>(&'a self, _request: &'a (dyn RequestInfo + Sync), model: &'a Model) -> SelectedApiVersion<'a> {
         Box::pin(ready(Some(match model.implemented().len() {
             1 if model.implemented()[0].status().is_none() => model.implemented()[0].to_owned(),
             0 | 1 => self.0.clone(),
