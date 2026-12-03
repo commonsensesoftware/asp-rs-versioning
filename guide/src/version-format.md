@@ -41,8 +41,7 @@ so on.  While the status is optional, either the version group or the major and 
 ## Versioned Request
 
 By default, clients must explicitly request the version of a service via the **api-version** query string parameter or
-URL path segment. It is possible to customize this behavior for legacy and other non-compliant services, which will be
-covered in the **Advanced Versioning** topic.
+URL path segment. It is possible to customize this behavior for legacy and other non-compliant services.
 
 > [!NOTE]
 > When versioning by URL segment, the `v` prefix is neither required nor part of the API version.
