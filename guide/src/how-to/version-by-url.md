@@ -33,7 +33,7 @@ async fn hello_v2() -> &'static str {
 }
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // note: this is equivalent to Options::default()
     let options = Options {
         reader: Box::new(UrlReader::new("api_version")),

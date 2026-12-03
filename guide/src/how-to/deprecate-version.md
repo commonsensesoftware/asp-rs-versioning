@@ -18,7 +18,7 @@ use api_versioning_axum::Router;
 use tokio::net::TcpListener;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/api/helloworld", |api| {
             api.deprecates(api_version!(1.0))
@@ -45,7 +45,7 @@ use axum::extract::Path;
 use tokio::net::TcpListener;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/api/v{api_version}/helloworld", |api| {
             api.deprecates(api_version!(1.0))

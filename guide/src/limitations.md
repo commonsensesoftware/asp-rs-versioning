@@ -33,7 +33,7 @@ async fn by_id(Path(Params { .. }): Path<Params>) {}
 async fn by_id_v2(Path(Params { .. }): Path<Params>) {}
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut options = Options::default();
     let default_version = options.default_version.clone();
 

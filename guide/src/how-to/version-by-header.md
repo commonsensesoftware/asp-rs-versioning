@@ -15,7 +15,7 @@ use api_versioning::readers::HeaderReader;
 use api_versioning_axum::Router;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = Options {
         reader: Box::new(HeaderReader::new("x-api-version")),
         ..Default::default()

@@ -32,7 +32,7 @@ async fn hello_v2(requested: RequestedApiVersion) -> String {
 }
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/helloworld", |api| {
             api.has([api_version!(1.0), api_version!(2.0)])

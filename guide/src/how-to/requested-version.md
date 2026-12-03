@@ -15,7 +15,7 @@ use api_versioning_axum::{RequestedApiVersion, Router};
 use tokio::net::TcpListener;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/example", |api| {
             api.has([api_version!(1.0), api_version!(2.0)])

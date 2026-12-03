@@ -37,7 +37,7 @@ async fn report() ->impl IntoResponse {
 }
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/api/myservice", |api| {
             api.has([api_version!(1.0), api_version!(2.0), api_version!(3.0)])

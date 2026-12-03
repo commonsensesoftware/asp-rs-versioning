@@ -27,7 +27,7 @@ use api_versioning::readers::UrlReader;
 use api_versioning_axum::Router;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/api/health/ping", |api| api.route("/", |e| e.neutral(|h| h.get(|| async {}))))
         .into();
@@ -52,7 +52,7 @@ use api_versioning_axum::Router;
 use axum::extract::Pat;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/api/v{api_version}/health/ping", |api| {
             api.has(api_version!(1.0))

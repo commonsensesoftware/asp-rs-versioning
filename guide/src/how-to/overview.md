@@ -24,7 +24,7 @@ use api_versioning::api_version;
 use api_versioning_axum::Router;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let app: axum::Router = Router::default()
         .api("/people", |api| {
             api.name("People") // ← provides optional, logical name

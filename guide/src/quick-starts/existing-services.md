@@ -19,7 +19,7 @@ use api_versioning_axum::Router;
 use tokio::net::TcpListener;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut options = Options::default();
 
     // allow a client to call you without specifying an api version

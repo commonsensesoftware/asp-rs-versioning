@@ -31,7 +31,7 @@ const HTML: &str = r#"<!doctype html>
 </html>"#;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (app, documents) = crate::app();
     let latest = documents.len() - 1;
     let sources: Vec<Value> = documents

@@ -12,7 +12,7 @@ use api_versioning_utoipa::{ApiDocument, routes};
 use utoipa_swagger_ui::{Config, SwaggerUi, Url};
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let (app, documents) = crate::app();
 
     // Swagger UI requires the name and URL of each document to live for the rest of the program

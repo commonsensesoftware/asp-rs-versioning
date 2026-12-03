@@ -16,7 +16,7 @@ use api_versioning::readers::MediaTypeReader;
 use api_versioning_axum::Router;
 
 #[tokio::main]
-async fn main() -> anyhow::Result<()> {
+async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // note: this is equivalent to MediaTypeReader::default()
     let options = Options {
         reader: Box::new(MediaTypeReader::new("v")),
