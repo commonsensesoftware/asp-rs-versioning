@@ -180,6 +180,8 @@
 //! [reader]: https://docs.rs/api-versioning/latest/api_versioning/readers/trait.Reader.html
 //! [ApiVersionMiddleware]: https://docs.rs/api-versioning-reqwest/latest/api_versioning_reqwest/struct.ApiVersionMiddleware.html
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 mod error;
 mod info;
 mod metadata;

@@ -3,7 +3,7 @@ use api_versioning::problem::{self, ProblemDetails};
 use axum::response::{IntoResponse, Response};
 use http::{HeaderValue, StatusCode, header::CONTENT_TYPE, request::Parts};
 
-/// Represents the context used to create the response for an [API versioning error](Error).
+/// Represents the context used to create the response for an [API versioning error](enum@Error).
 #[derive(Clone, Copy, Debug)]
 pub struct Context<'a> {
     error: &'a Error,
@@ -16,14 +16,14 @@ impl<'a> Context<'a> {
     ///
     /// # Arguments
     ///
-    /// * `error` - the [API versioning error](Error) to respond to
+    /// * `error` - the [API versioning error](enum@Error) to respond to
     /// * `status` - the HTTP [status code](StatusCode) for the response
     /// * `request` - the [parts](Parts) of the request that caused the error, if available
     pub fn new(error: &'a Error, status: StatusCode, request: Option<&'a Parts>) -> Self {
         Self { error, status, request }
     }
 
-    /// Gets the [API versioning error](Error) to respond to.
+    /// Gets the [API versioning error](enum@Error) to respond to.
     #[inline]
     pub fn error(&self) -> &'a Error {
         self.error

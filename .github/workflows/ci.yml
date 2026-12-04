@@ -109,6 +109,22 @@ jobs:
       - name: Cargo Clippy (reqwest without default features)
         run: cargo clippy --package api-versioning-reqwest --all-targets --no-default-features -- -D warnings
 
+      # documentation warnings, such as broken intra-doc links, are gated with the pinned
+      # toolchain for the same reason as clippy
+      - name: Cargo Doc
+        env:
+          RUSTDOCFLAGS: -D warnings
+        run: cargo doc --workspace --all-features --no-deps
+
+      # docs.rs builds documentation with the latest nightly and '--cfg docsrs', which
+      # enables the unstable feature badges. a failure there is only discovered after a
+      # crate is published, so the same build runs here. warnings are not gated because
+      # nightly is not pinned; only an error, which fails a docs.rs build, fails this step
+      - name: Cargo Doc (docs.rs)
+        env:
+          RUSTDOCFLAGS: --cfg docsrs
+        run: cargo +nightly doc --workspace --all-features --no-deps
+
       # REF: https://crates.io/crates/cargo-rdme
 
       # the version is pinned for the same reason as the lint toolchain. the binary is

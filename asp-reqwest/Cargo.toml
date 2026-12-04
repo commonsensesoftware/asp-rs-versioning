@@ -9,6 +9,13 @@ license.workspace = true
 repository.workspace = true
 edition.workspace = true
 
+# preview the docs.rs build, which requires nightly for feature badges:
+#   bash: RUSTDOCFLAGS="--cfg docsrs" cargo +nightly doc --no-deps --open
+#   pwsh: $env:RUSTDOCFLAGS = "--cfg docsrs"; cargo +nightly doc --no-deps --open
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
 [features]
 default = ["tracing"]
 tracing = ["dep:tracing", "dep:httpdate"]

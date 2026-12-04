@@ -13,6 +13,8 @@
 //! [ApiVersion]: https://docs.rs/api-versioning/latest/api_versioning/struct.ApiVersion.html
 //! [RFC 9457]: https://www.rfc-editor.org/rfc/rfc9457.html
 
+#![cfg_attr(docsrs, feature(doc_cfg))]
+
 /// Contains functionality related to API versioning HTTP headers.
 #[cfg(feature = "http")]
 pub mod headers;
