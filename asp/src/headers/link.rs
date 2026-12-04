@@ -175,6 +175,20 @@ impl Link {
         &self.target
     }
 
+    /// Sets the link target URL.
+    ///
+    /// # Arguments
+    ///
+    /// * `target` - the link target URL
+    ///
+    /// # Remarks
+    ///
+    /// This is useful to resolve a relative target URL against a base URL without changing any other part of the link.
+    #[inline]
+    pub fn set_target(&mut self, target: Uri) {
+        self.target = target;
+    }
+
     /// Gets the link relation type that identifies the semantics of the link.
     #[inline]
     pub fn rel(&self) -> &str {
@@ -1213,6 +1227,24 @@ mod tests {
 
         // assert
         assert!(result.is_err());
+    }
+
+    #[test]
+    fn set_target_should_only_change_target() {
+        // arrange
+        let mut link: Link = "</policy>; rel=\"sunset\"; title=\"Policy\"; hreflang=\"en\"; x!y=\"1\""
+            .parse()
+            .unwrap();
+
+        // act
+        link.set_target("https://example.com/policy".parse().unwrap());
+
+        // assert
+        assert_eq!(link.target(), "https://example.com/policy");
+        assert_eq!(link.rel(), "sunset");
+        assert_eq!(link.title, "Policy");
+        assert_eq!(link.languages(), ["en"]);
+        assert_eq!(link.extensions()["x!y"], "1");
     }
 
     #[test]

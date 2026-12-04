@@ -2,7 +2,7 @@
 //!
 //! | Feature             | Default | Description                                                                       |
 //! | ------------------- | ------- | --------------------------------------------------------------------------------- |
-//! | **http**            | yes     | HTTP readers, selectors, policies, headers, and reporting                         |
+//! | **http**            | yes     | HTTP readers, writers, selectors, policies, headers, and reporting                |
 //! | **serde**           | yes     | (de)serializing an [ApiVersion] and the [visibility] of serialized members        |
 //! | **macros**          | yes     | the `#[visible_in_version]` attribute; implies `serde`                            |
 //! | **problem-details** | yes     | [problem details](problem) as defined by [RFC 9457]                               |
@@ -61,6 +61,10 @@ mod version;
 /// Contains functionality related to the visibility of serialized members in specific API versions.
 #[cfg(feature = "serde")]
 pub mod visibility;
+
+/// Contains functionality related to API version writers.
+#[cfg(feature = "http")]
+pub mod writers;
 
 #[cfg(feature = "serde")]
 #[doc(hidden)]

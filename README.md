@@ -17,6 +17,7 @@ You may be looking for:
 - API Documentation
   - [API Versioning](https://docs.rs/api-versioning)
   - [API Versioning with Axum](https://docs.rs/api-versioning-axum)
+  - [API Versioning with reqwest](https://docs.rs/api-versioning-reqwest)
   - [API Versioning with Utoipa](https://docs.rs/api-versioning-utoipa)
 - [Release Notes](https://github.com/commonsensesoftware/asp-rs-versioning/releases)
 
@@ -32,6 +33,11 @@ The supported flavors are:
 
   [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-axum)
   [![examples](https://img.shields.io/badge/example-code-2B91AF)](../../tree/main/asp-axum/examples)
+
+- **API Versioning with reqwest**
+  <div>Adds API versioning to your <a href="https://crates.io/crates/reqwest">reqwest</a> HTTP clients</div>
+
+  [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-reqwest)
 
 - **API Versioning with Utoipa**
   <div>Adds API versioning support for OpenAPI with <a href="https://crates.io/crates/utoipa">utoipa</a></div>

@@ -30,6 +30,8 @@
   - [OpenAPI Options](docs/options.md)
   - [Scalar Integration](docs/scalar.md)
   - [Swagger UI Integration](docs/swagger_ui.md)
+- [Extensions and Customizations]()
+  - [Versioned Clients](ext/clients.md)
 - [Known Limitations](limitations.md)
 - [FAQ](faq.md)
 - [Examples](examples.md)

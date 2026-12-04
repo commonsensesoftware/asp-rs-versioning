@@ -88,8 +88,9 @@ pub struct Options {
     /// The default value is a combined [Reader] that consists of the [QueryStringReader] and [UrlReader], which reads
     /// the `api-version` parameter and a path segment in the request URL respectively.
     ///
-    /// Replace the default reader with an alternate implementation, such as the [HeaderReader](readers::HeaderReader),
-    /// which can read the API version from additional information like HTTP headers.
+    /// Replace the default reader with an alternate implementation, such as the
+    /// [HeaderReader](crate::readers::HeaderReader), which can read the API version from additional information like
+    /// HTTP headers.
     pub reader: Box<dyn Reader>,
 
     /// Gets or sets the builder used for API versioning policies.

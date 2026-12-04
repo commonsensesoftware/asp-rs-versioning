@@ -7,7 +7,7 @@ cargo +nightly fmt --all --check
 
 if command -v cargo-rdme >/dev/null 2>&1; then
     # the workspace has no root package, so each crate with a generated README is checked
-    for crate in api-versioning api-versioning-axum api-versioning-utoipa; do
+    for crate in api-versioning api-versioning-axum api-versioning-reqwest api-versioning-utoipa; do
         cargo rdme --check --workspace-project "$crate"
     done
 else

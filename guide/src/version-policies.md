@@ -12,12 +12,11 @@ to indicate when it will be deprecated via the `deprecation` header as well as w
 that was requested. The deprecation and sunset policies can include additional information such as a web page or OpenAPI
 document. These additional links will conform to [RFC 8288] (Web Linking).
 
-These capabilities are useful, not only for instrumented clients, but also for tooling. As an example, an API might
-support an `OPTIONS` request to retrieve this information for tooling:
+These capabilities are useful, not only for [instrumented clients][clients], but also for tooling. As an example, an API
+might support an `OPTIONS` request to retrieve this information for tooling:
 
 ```http
 OPTIONS /weather?api-version=1.0 HTTP/2
-host: localhost
 ```
 
 ```http
@@ -101,6 +100,7 @@ The provided information can be used in any number of different ways, but would 
 OpenAPI. There is currently no direct support for a deprecation or sunset policy in OpenAPI, but they are exposed via
 the `x-api-versioning` OpenAPI extension and directly in the API documentation.
 
+[clients]: ext/clients.md
 [discovery]: version-discovery.md
 [RFC 8288]: https://datatracker.ietf.org/doc/html/rfc8288
 [RFC 8594]: https://www.rfc-editor.org/rfc/rfc8594.html

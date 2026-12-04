@@ -11,7 +11,7 @@ on top of it. You can also use this library to apply versioning to your models w
 
 | Feature             | Default | Description                                                                       |
 | ------------------- | ------- | --------------------------------------------------------------------------------- |
-| **http**            | yes     | HTTP readers, selectors, policies, headers, and reporting                         |
+| **http**            | yes     | HTTP readers, writers, selectors, policies, headers, and reporting                |
 | **serde**           | yes     | (de)serializing an [ApiVersion] and the [`visibility`](https://docs.rs/api-versioning/latest/api_versioning/visibility/) of serialized members        |
 | **macros**          | yes     | the `#[visible_in_version]` attribute; implies `serde`                            |
 | **problem-details** | yes     | [problem details](https://docs.rs/api-versioning/latest/api_versioning/problem/) as defined by [RFC 9457]                               |

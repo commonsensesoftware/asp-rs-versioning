@@ -58,6 +58,11 @@ jobs:
         run: |
           cargo test --workspace --all-features -- -Z unstable-options --format json --report-time | cargo2junit > target/debug/test-results.xml
 
+      # '--all-features' always enables the 'tracing' feature, so the reqwest crate is also
+      # tested without it to cover the no-op notification that is the default in that case
+      - name: Cargo Test (reqwest without default features)
+        run: cargo test --package api-versioning-reqwest --no-default-features
+
       # REF: https://github.com/marketplace/actions/publish-test-results
 
       - name: Publish Test Results
@@ -100,6 +105,10 @@ jobs:
       - name: Cargo Clippy
         run: cargo clippy --workspace --all-targets --all-features -- -D warnings
 
+      # the reqwest crate has different code paths when its 'tracing' feature is disabled
+      - name: Cargo Clippy (reqwest without default features)
+        run: cargo clippy --package api-versioning-reqwest --all-targets --no-default-features -- -D warnings
+
       # REF: https://crates.io/crates/cargo-rdme
 
       # the version is pinned for the same reason as the lint toolchain. the binary is
@@ -116,6 +125,6 @@ jobs:
       # documentation; this fails when a README was not regenerated after a change
       - name: Cargo README
         run: |
-          for crate in api-versioning api-versioning-axum api-versioning-utoipa; do
+          for crate in api-versioning api-versioning-axum api-versioning-reqwest api-versioning-utoipa; do
             cargo rdme --check --workspace-project "$crate"
           done

@@ -21,6 +21,7 @@
         "peekable",
         "pipefail",
         "punct",
+        "reqwest",
         "rstest",
         "serde",
         "smallvec",

@@ -15,12 +15,15 @@ api-versioning = { path = "asp", version = "0.1.0" }
 api-versioning-axum = { path = "asp-axum", version = "0.1.0" }
 api-versioning-macros = { path = "asp-macros", version = "0.1.0" }
 anyhow = "1.0.104"
+async-trait = "0.1.92"
 axum = "0.8.9"
 const_format = "0.2.36"
 http = "1.5.0"
 httpdate = "1.0.3"
 proc-macro2 = "1.0.107"
 quote = "1.0.47"
+reqwest = { version = "0.13.5", default-features = false }
+reqwest-middleware = "0.5.2"
 rstest = "0.27.0"
 serde = "1.0.229"
 serde_json = "1.0.154"
@@ -28,6 +31,11 @@ smallvec = "1.16.4"
 syn = "2.0.119"
 thiserror = "2.0.21"
 time = "0.3.55"
+tokio = "1.54.1"
+tower = "0.5.3"
 tower-layer = "0.3.3"
 tower-service = "0.3.3"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.23", default-features = false }
+url = "2.5.9"
 utoipa = "6.0.0"

@@ -28,5 +28,5 @@ rand = "0.10.4"
 rstest.workspace = true
 serde = { workspace = true, features = ["derive"] }
 time = { workspace = true, features = ["formatting", "macros", "parsing", "serde"] }
-tokio = { version = "1.54.1", features = ["macros", "net", "rt-multi-thread"] }
-tower = { version = "0.5.3", features = ["util"] }
+tokio = { workspace = true, features = ["macros", "net", "rt-multi-thread"] }
+tower = { workspace = true, features = ["util"] }
