@@ -1,4 +1,5 @@
 use super::{Context, Notification};
+use crate::prelude::UrlExt;
 use api_versioning::headers::Link;
 use std::fmt::Write;
 use std::time::SystemTime;
@@ -13,6 +14,9 @@ const UNSPECIFIED: &str = "<unspecified>";
 /// A deprecated API version emits a `WARN` event and a new API version emits an `INFO` event. Each event has a
 /// human-readable message as well as structured fields for the URL, the API versions, the policy dates, and the policy
 /// links. Policy links are formatted as `<title> (<languages>): <url>`, where the title and languages are optional.
+///
+/// The URL of the request is always in its [safe format](crate::prelude::UrlExt::to_safe_url), which does not include
+/// any credentials, query, or fragment.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct Tracing;
 
@@ -68,7 +72,7 @@ impl Notification for Tracing {
         }
 
         let api_version = context.api_version();
-        let url = context.response().url();
+        let url = context.response().url().to_safe_url();
         let deprecation_date = date(deprecation.and_then(|policy| policy.date()));
         let sunset_date = date(sunset.and_then(|policy| policy.date()));
         let links = links.join(", ");
@@ -98,7 +102,7 @@ impl Notification for Tracing {
 
         let api_version = context.api_version();
         let new_api_version = context.newest_api_version().unwrap_or(api_version);
-        let url = context.response().url();
+        let url = context.response().url().to_safe_url();
         let sunset_date = date(sunset.and_then(|policy| policy.date()));
         let links = links.join(", ");
 

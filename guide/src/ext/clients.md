@@ -182,9 +182,22 @@ developers when these events occur in an automated fashion. Using the response i
 [API Information](#api-information) example, the following event is emitted, which is wrapped here for readability:
 
 ```text
-WARN API version 1.0 for https://my.api.com/?api-version=1.0 has been deprecated since Sat, 01 Jul 2023 00:00:00 GMT
+WARN API version 1.0 for https://my.api.com/ has been deprecated since Sat, 01 Jul 2023 00:00:00 GMT
 and will sunset on Mon, 01 Jan 2024 00:00:00 GMT. Additional information:
 https://api.docs.com/policies/deprecation.html, https://api.docs.com/policies/sunset.html
+```
+
+The request URL in an event is always in a safe format that does not include any credentials, query, or fragment, which
+might contain sensitive information. The `UrlExt::to_safe_url` extension in the crate prelude provides the same format
+for your own errors and diagnostics.
+
+```rust
+use api_versioning_reqwest::prelude::*;
+use reqwest::Url;
+
+let url = Url::parse("https://user:secret@my.api.com/data?api-version=1.0&token=secret#top").unwrap();
+
+assert_eq!(url.to_safe_url().as_str(), "https://my.api.com/data");
 ```
 
 The default notification is provided by the **tracing** feature, which is enabled by default. When the feature is

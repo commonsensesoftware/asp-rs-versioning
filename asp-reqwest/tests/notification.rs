@@ -245,12 +245,13 @@ mod tracing {
         assert!(output.contains("WARN"), "{output}");
         assert!(
             output.contains(
-                "API version 1.0 for https://localhost/api/orders?api-version=1.0 has been deprecated since Tue, 14 Nov \
+                "API version 1.0 for https://localhost/api/orders has been deprecated since Tue, 14 Nov \
                  2023 22:13:20 GMT and will sunset on Fri, 15 Jan 2027 08:00:00 GMT. Additional information: Policy \
                  (en): https://localhost/policy"
             ),
             "{output}"
         );
+        assert!(!output.contains("api-version=1.0"), "{output}");
         Ok(())
     }
 
@@ -266,7 +267,7 @@ mod tracing {
         assert!(output.contains("INFO"), "{output}");
         assert!(
             output.contains(
-                "API version 2.0 is now available for https://localhost/api/orders?api-version=1.0 (1.0) until \
+                "API version 2.0 is now available for https://localhost/api/orders (1.0) until \
                  <unspecified>. Additional information: "
             ),
             "{output}"
@@ -283,9 +284,7 @@ mod tracing {
         let output = trace(headers, None).await?;
 
         // assert
-        assert!(
-            output.contains("API version 1.0 for https://localhost/api/orders?api-version=1.0 has been deprecated")
-        );
+        assert!(output.contains("API version 1.0 for https://localhost/api/orders has been deprecated"));
         Ok(())
     }
 
