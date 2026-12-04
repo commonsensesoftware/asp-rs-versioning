@@ -26,23 +26,23 @@ The supported flavors are:
 - **API Versioning**
   <div>Provides the API versioning abstractions for your data models and preferred web framework</div>
 
-  [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning)
+  [![crates.io](https://img.shields.io/crates/v/api-versioning.svg)](https://crates.io/crates/api-versioning)
 
 - **API Versioning with Axum**
   <div>Adds API versioning to your <a href="https://crates.io/crates/axum">axum</a> applications</div>
 
-  [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-axum)
+  [![crates.io](https://img.shields.io/crates/v/api-versioning-axum.svg)](https://crates.io/crates/api-versioning-axum)
   [![examples](https://img.shields.io/badge/example-code-2B91AF)](../../tree/main/asp-axum/examples)
 
 - **API Versioning with reqwest**
   <div>Adds API versioning to your <a href="https://crates.io/crates/reqwest">reqwest</a> HTTP clients</div>
 
-  [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-reqwest)
+  [![crates.io](https://img.shields.io/crates/v/api-versioning-reqwest.svg)](https://crates.io/crates/api-versioning-reqwest)
 
 - **API Versioning with Utoipa**
   <div>Adds API versioning support for OpenAPI with <a href="https://crates.io/crates/utoipa">utoipa</a></div>
 
-  [![crates.io](https://img.shields.io/crates/v/asp-rs-versioning.svg)](https://crates.io/crates/api-versioning-utoipa)
+  [![crates.io](https://img.shields.io/crates/v/api-versioning-utoipa.svg)](https://crates.io/crates/api-versioning-utoipa)
   [![examples](https://img.shields.io/badge/example-code-2B91AF)](../../tree/main/asp-utoipa/examples)
 
 ## Discussion
